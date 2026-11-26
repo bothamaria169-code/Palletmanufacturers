@@ -12,7 +12,7 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 use Dompdf\Dompdf;
 use Dompdf\Options;
 
-const SITE  = 'durbanspallets.co.za';
+const SITE  = 'durbans-pallets.co.za';
 const BRAND = '#b45309';
 $img = fn(string $f, int $w = 100) => '<img src="' . str_replace('\\', '/', __DIR__) . '/guide/' . $f . '.jpg" style="width:' . $w . '%;border:1px solid #e7e5e4;border-radius:6px">';
 $h = fn(string $s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
@@ -70,7 +70,7 @@ table { border-collapse: collapse; width: 100%; }
 </style>';
 
 $customerJourney1 = journey([
-    ['', 'Finds the site', 'Google, WhatsApp or the address durbanspallets.co.za'],
+    ['', 'Finds the site', 'Google, WhatsApp or the address durbans-pallets.co.za'],
     ['', 'Picks pallets', 'Browses by type, opens a pallet, sets the quantity'],
     ['', 'Adds to quote', 'Presses <b>Add to quote</b> — no card or payment needed'],
     ['', 'Sends request', 'Fills in delivery details → <b>Send quote request</b>'],
@@ -119,7 +119,7 @@ $html = '<!doctype html><html><head><meta charset="utf-8">' . $css . '</head><bo
 
 <div class="page">
   <h2>1. How the website works</h2>
-  <p>There are two sides: the <b>website</b> your customers use, and your <b>admin panel</b> at <b>' . SITE . '/admin</b>. Everything a customer does lands in the admin panel and in the <b>sales@durbanspallets.co.za</b> mailbox. <b>All emails go out from sales@ and replies come back to sales@</b>. info@ is only shown on the website.</p>
+  <p>There are two sides: the <b>website</b> your customers use, and your <b>admin panel</b> at <b>' . SITE . '/admin</b>. Everything a customer does lands in the admin panel and in the <b>sales@durbans-pallets.co.za</b> mailbox. <b>All emails go out from sales@ and replies come back to sales@</b>. info@ is only shown on the website.</p>
   <h3>The customer\'s journey</h3>
   ' . $customerJourney1 . '<div style="text-align:center;color:#a8a29e;font-size:11px">&#9660;</div>' . $customerJourney2 . '
   <h3>Your journey (admin)</h3>
@@ -197,12 +197,12 @@ $html = '<!doctype html><html><head><meta charset="utf-8">' . $css . '</head><bo
   <h2>6. Email: the sales@ inbox</h2>
   ' . $img('18-admin-inbox', 92) . '
   <ol>
-    <li>Left menu → <b>Inbox (sales@)</b> shows the sales@durbanspallets.co.za mailbox. Unread emails have an orange dot.</li>
+    <li>Left menu → <b>Inbox (sales@)</b> shows the sales@durbans-pallets.co.za mailbox. Unread emails have an orange dot.</li>
     <li>Click an email to read it. If the sender has quotes or invoices, they show under <b>This customer</b>.</li>
     <li>Write under <b>Reply</b> → <b>Send</b>. You can attach a quote or invoice PDF for that customer. Your signature is added and a copy goes into Sent.</li>
     <li><b>New email</b> (top right) writes a fresh email. <b>Sent</b> shows what went out.</li>
   </ol>
-  <div class="tip">The screen above appears until the sales@ password is saved in <b>Settings → Email</b>. After that it shows the real mailbox. You can still use webmail at <b>' . SITE . '/webmail</b>, sign in with the full email address.</div>
+  <div class="tip">The screen above appears until the sales@ password is saved in <b>Settings → Email</b>. After that it shows the real mailbox. You can still read mail in webmail: DirectAdmin → <b>E-Mail Manager</b> → <b>Webmail</b>, or <b>' . SITE . '/roundcube</b>, signing in with the full email address.</div>
   <h3>Enquiries (Contact page)</h3>
   <p>Messages from the Contact page appear under <b>Enquiries</b> and are emailed to sales@. The customer gets an automatic thank-you. Press <b>Turn into a quote</b> to price it.</p>
 </div>
@@ -252,7 +252,7 @@ $html = '<!doctype html><html><head><meta charset="utf-8">' . $css . '</head><bo
   <table class="grid"><tr><th style="width:38%">Problem</th><th>What to do</th></tr>
    <tr><td>Customer didn\'t get the quote email</td><td>Ask them to check spam. <b>Sent log</b> shows if it failed. You can also send the link by WhatsApp.</td></tr>
    <tr><td>Inbox shows an error</td><td><b>Settings → Email</b> → re-enter the sales@ password → <b>Test inbox</b>.</td></tr>
-   <tr><td>Can\'t sign in to webmail or cPanel</td><td>Webmail takes the full email address. cPanel takes the hosting username, not an email address.</td></tr>
+   <tr><td>Can\'t sign in to webmail or DirectAdmin</td><td>Webmail takes the full email address. DirectAdmin takes the hosting username, not an email address.</td></tr>
    <tr><td>A price on the invoice is wrong</td><td>Cancel the invoice, fix the quote, <b>Save</b>, create a new invoice.</td></tr></table>
 </div>
 </body></html>';

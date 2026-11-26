@@ -1,4 +1,4 @@
-# Durban's Pallets — durbanspallets.co.za
+# Durban's Pallets — durbans-pallets.co.za
 
 Pallet shop where customers build a **quote request** (no card checkout), get a priced quote by email, and **accept it online** in their own dashboard. Staff price and send quotes from the **admin panel**.
 
@@ -42,10 +42,10 @@ Guest quotes move into the customer's account automatically when they sign up or
 
 | Mailbox | Role |
 |---|---|
-| `sales@durbanspallets.co.za` | **Sends and receives everything**: quote emails (PDF), invoices (PDF), enquiry replies, messages, password links. New quote requests, enquiries and customer messages are announced here. **Admin → Inbox** reads and answers it. Set in 🟩 Settings → Email. |
-| `info@durbanspallets.co.za` | Shown on the website only; also the admin login username. |
+| `sales@durbans-pallets.co.za` | **Sends and receives everything**: quote emails (PDF), invoices (PDF), enquiry replies, messages, password links. New quote requests, enquiries and customer messages are announced here. **Admin → Inbox** reads and answers it. Set in 🟩 Settings → Email. |
+| `info@durbans-pallets.co.za` | Shown on the website only; also the admin login username. |
 
-If the web server can't reach `mail.durbanspallets.co.za` it retries through `localhost`, then the server's own mail(). Gmail needs SPF/DKIM to pass — see the setup guide, section 3.
+If the web server can't reach `mail.durbans-pallets.co.za` it retries through `localhost`, then the server's own mail(). Gmail needs SPF/DKIM to pass — see the setup guide, section 3.
 
 ## Run it locally (XAMPP)
 
@@ -53,12 +53,14 @@ If the web server can't reach `mail.durbanspallets.co.za` it retries through `lo
 2. Open http://localhost/phpmyadmin → **New** → database name `durbanspallets` → **Create**.
 3. Copy `config/secrets.example.php` to `config/secrets.php`. Set `admin_seed_password` to a password of your choice.
 4. Open http://localhost/Palletmanufacturers.co.za — tables, products and articles are created on that first load.
-5. Sign in at `/login.php` with `info@durbanspallets.co.za` and the `admin_seed_password`.
+5. Sign in at `/login.php` with `info@durbans-pallets.co.za` and the `admin_seed_password`.
 
 > No Apache? In a terminal: `C:\xampp\php\php.exe -S localhost:8765 -t C:\xampp\htdocs\Palletmanufacturers.co.za` and open http://localhost:8765.
 > Emails don't send on XAMPP — that's normal. They're still listed in **Admin → Emails** (as failed).
 
 ## Deploy
+
+**Now hosted on DirectAdmin at durbans-pallets.co.za** — upload zip + SQL import: see **[docs/DIRECTADMIN-SETUP.md](docs/DIRECTADMIN-SETUP.md)**. The zips are built with `python _private/directadmin/build-zip.py` (`--update` for an update zip without `secrets.php`). The cPanel/Git steps below were for the earlier host.
 
 Full click-by-click steps: **[docs/SETUP-GUIDE.md](docs/SETUP-GUIDE.md)**.
 

@@ -9,19 +9,19 @@ Follow the sections in order. Each step starts with where you do it:
 |---|---|---|
 | 🟧 cPanel Git | Clone URL | `https://github.com/bothamaria169-code/durbanspallets.git` |
 | 🟧 cPanel Git | Repository Path | `repositories/durbanspallets` |
-| `config/secrets.php` | `app_url` | `https://durbanspallets.co.za` |
-| 🟦 Google Search Console | Sitemap | `https://durbanspallets.co.za/sitemap.php` |
-| 🟦 Google Business Profile | Website | `https://durbanspallets.co.za` |
+| `config/secrets.php` | `app_url` | `https://durbans-pallets.co.za` |
+| 🟦 Google Search Console | Sitemap | `https://durbans-pallets.co.za/sitemap.php` |
+| 🟦 Google Business Profile | Website | `https://durbans-pallets.co.za` |
 
 ---
 
 ## 1. Domain & SSL (15 min + DNS wait)
 
-1. 🟧 Buy/point **durbanspallets.co.za** to the hosting (nameservers from your host).
-2. 🟧 cPanel → **Domains** — make sure `durbanspallets.co.za` is the main domain (folder `public_html`).
+1. 🟧 Buy/point **durbans-pallets.co.za** to the hosting (nameservers from your host).
+2. 🟧 cPanel → **Domains** — make sure `durbans-pallets.co.za` is the main domain (folder `public_html`).
 3. 🟧 cPanel → **SSL/TLS Status** → tick the domain → **Run AutoSSL**.
 
-✅ **Test:** open https://durbanspallets.co.za — a padlock shows (an empty or default page is fine for now).
+✅ **Test:** open https://durbans-pallets.co.za — a padlock shows (an empty or default page is fine for now).
 
 ## 2. Database (5 min)
 
@@ -35,11 +35,11 @@ Follow the sections in order. Each step starts with where you do it:
 
 ## 3. Email mailboxes (10 min)
 
-1. 🟧 cPanel → **Email Accounts** → **Create** → `info@durbanspallets.co.za` → set a password → **Create**.
-2. Again → **Create** → `sales@durbanspallets.co.za` → set a password → **Create**.
+1. 🟧 cPanel → **Email Accounts** → **Create** → `info@durbans-pallets.co.za` → set a password → **Create**.
+2. Again → **Create** → `sales@durbans-pallets.co.za` → set a password → **Create**.
 3. Click **Connect Devices** next to one of them and note the **Outgoing Server**, **SMTP Port** (465) and **IMAP Port** (993).
-4. 🟧 cPanel → **Email Deliverability** → next to durbanspallets.co.za press **Manage** → **Install the suggested record** for **DKIM** and for **SPF**.
-5. The host sends outgoing mail through a relay (`sh-das.cloudpap.com`, 102.212.246.222). Gmail rejects mail unless SPF allows it. If **Email Deliverability** still shows SPF problems, edit the TXT record for `durbanspallets.co.za` (🟧 **Zone Editor** → **Manage**) to exactly:
+4. 🟧 cPanel → **Email Deliverability** → next to durbans-pallets.co.za press **Manage** → **Install the suggested record** for **DKIM** and for **SPF**.
+5. The host sends outgoing mail through a relay (`sh-das.cloudpap.com`, 102.212.246.222). Gmail rejects mail unless SPF allows it. If **Email Deliverability** still shows SPF problems, edit the TXT record for `durbans-pallets.co.za` (🟧 **Zone Editor** → **Manage**) to exactly:
    `v=spf1 +a +mx +ip4:102.203.116.4 +ip4:102.212.246.222 ~all`
    Ask the host's support if they publish an `include:` for their relay. Use that instead of the second ip4 if they do.
 
@@ -63,17 +63,17 @@ Follow the sections in order. Each step starts with where you do it:
 1. 🟧 File Manager → `public_html/config` → select `secrets.example.php` → **Copy** → name it `secrets.php`.
 2. Right-click `secrets.php` → **Edit** and fill in:
    - `db_name`, `db_user`, `db_pass` from section 2 (full names with the `cpuser_` prefix).
-   - `admin_email` → `info@durbanspallets.co.za`, `admin_seed_password` → the admin password you want.
+   - `admin_email` → `info@durbans-pallets.co.za`, `admin_seed_password` → the admin password you want.
    - `smtp_pass` → the mailbox password from section 3.
    - `app_secret` → any long random text (e.g. 40 random letters and numbers).
 3. **Save Changes**.
 4. 🟧 cPanel → **Select PHP Version** (or **MultiPHP Manager**) → choose **PHP 8.2** for the domain.
 
-✅ **Test:** open https://durbanspallets.co.za — the home page shows 37 pallets. (The first load creates all tables.)
+✅ **Test:** open https://durbans-pallets.co.za — the home page shows 37 pallets. (The first load creates all tables.)
 
 ## 6. First admin sign-in (5 min)
 
-1. Open https://durbanspallets.co.za/login.php → `info@durbanspallets.co.za` + your `admin_seed_password` → **Sign in**.
+1. Open https://durbans-pallets.co.za/login.php → `info@durbans-pallets.co.za` + your `admin_seed_password` → **Sign in**.
 2. 🟩 **Settings → Business** — check name, phone, WhatsApp, email, address and **working hours** → **Save**.
 3. 🟩 **Settings → Quotes** — set where new quote requests go, and whether website prices include VAT → **Save**.
 4. 🟩 **Settings → Email** — mail server, then the **Info mailbox** and **Sales mailbox** passwords → **Save** → **Test info@** → **Test sales@** → **Test inbox**.
@@ -103,7 +103,7 @@ Follow the sections in order. Each step starts with where you do it:
 ## 9. Google (30 min)
 
 1. 🟦 **Google Business Profile** (business.google.com) — name `Durban's Pallets`, address `68 Columbine Place, Glen Anil, Durban, 4051`, phone `078 727 5235`, website from the table. Keep these exactly the same as on the site.
-2. 🟦 **Search Console** (search.google.com/search-console) → **Add property** → **URL prefix** → `https://durbanspallets.co.za` → **HTML tag** → copy only the `content="…"` value → 🟩 **Settings → Google & Meta → Google Search Console code** → **Save** → back in Search Console **Verify**.
+2. 🟦 **Search Console** (search.google.com/search-console) → **Add property** → **URL prefix** → `https://durbans-pallets.co.za` → **HTML tag** → copy only the `content="…"` value → 🟩 **Settings → Google & Meta → Google Search Console code** → **Save** → back in Search Console **Verify**.
 3. Search Console → **Sitemaps** → `sitemap.php` → **Submit**.
 4. 🟦 **Google Analytics** → **Admin** → **Create property** → **Web** → copy the `G-…` ID → 🟩 **Settings → Google & Meta** → **Save**.
 

@@ -39,7 +39,7 @@ function biz(string $key): string
         'biz_trading'  => 'Pallet manufacturers',
         'biz_phone'    => '078 727 5235',
         'biz_whatsapp' => '27787275235',
-        'biz_email'    => 'info@durbanspallets.co.za',
+        'biz_email'    => 'info@durbans-pallets.co.za',
         'biz_address'  => '68 Columbine Place, Glen Anil, Durban, 4051',
         'biz_city'     => 'Durban',
         'biz_hours'    => "Mon – Fri: 08:00 – 20:00\nSat – Sun: 10:00 – 13:00",

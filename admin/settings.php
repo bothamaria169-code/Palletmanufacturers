@@ -93,7 +93,7 @@ adminOpen('settings', 'Settings', 'Every key and detail the site uses. Changes a
   <div class="form-grid">
     <?= $input('sales_smtp_user', 'Sending mailbox', 'the full email address', SALES_EMAIL) ?>
     <?= $secretInput('sales_smtp_pass', 'Mailbox password', 'blank keeps the saved one') ?>
-    <?= $input('smtp_host', 'Mail server', 'mail.durbanspallets.co.za — localhost is tried automatically', SMTP_HOST) ?>
+    <?= $input('smtp_host', 'Mail server', 'mail.durbans-pallets.co.za — localhost is tried automatically', SMTP_HOST) ?>
     <?= $input('smtp_port', 'SMTP port', '465 (SSL) or 587', (string) SMTP_PORT) ?>
     <?= $input('imap_host', 'Incoming (IMAP) server', 'blank = same mail server', '') ?>
     <?= $input('imap_port', 'IMAP port', '993', '993') ?>

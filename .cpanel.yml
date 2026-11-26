@@ -1,5 +1,5 @@
 # cPanel → Git™ Version Control → Manage → Pull or Deploy → "Deploy HEAD Commit" runs these steps.
-# Live site: durbanspallets.co.za → $HOME/public_html/ ($HOME = /home/durbanspallets, so the username can't be wrong).
+# Live site: durbans-pallets.co.za → $HOME/public_html/ ($HOME = /home/durbanspallets, so the username can't be wrong).
 # config/secrets.php and uploads/products/ are never touched (they are not in the repository).
 deployment:
   tasks:

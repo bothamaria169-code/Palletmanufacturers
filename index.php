@@ -30,7 +30,7 @@ siteOpen('Wooden, Plastic & Aluminium Pallets for Sale in Durban | ' . APP_NAME,
   <picture>
     <source media="(max-width: 760px)" srcset="<?= APP_URL ?>/assets/img/hero-banner-900.webp">
     <img src="<?= APP_URL ?>/assets/img/hero-banner.webp" width="1672" height="941" fetchpriority="high"
-         alt="Durban's Pallets — Pallet Manufacturers. Quality pallets, nationwide delivery: wooden, plastic, aluminium, steel &amp; galvanised and custom pallets. 68 Columbine Place, Glen Anil, Durban, 4051 · info@durbanspallets.co.za">
+         alt="Durban's Pallets — Pallet Manufacturers. Quality pallets, nationwide delivery: wooden, plastic, aluminium, steel &amp; galvanised and custom pallets. 68 Columbine Place, Glen Anil, Durban, 4051 · info@durbans-pallets.co.za">
   </picture>
 </section>
 <section class="hero-bar">

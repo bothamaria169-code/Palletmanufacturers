@@ -42,13 +42,13 @@ if ($appUrl === '' && $host !== '') {
     $appUrl = $scheme . '://' . $host . ($basePath === '/' ? '' : $basePath);
 }
 if ($appUrl === '') {
-    $appUrl = (string) secret('app_url', IS_LOCAL ? 'http://localhost/Palletmanufacturers.co.za' : 'https://durbanspallets.co.za');
+    $appUrl = (string) secret('app_url', IS_LOCAL ? 'http://localhost/Palletmanufacturers.co.za' : 'https://durbans-pallets.co.za');
 }
 define('APP_URL', rtrim($appUrl, '/'));
 
-define('ADMIN_EMAIL', strtolower((string) secret('admin_email', 'info@durbanspallets.co.za')));
+define('ADMIN_EMAIL', strtolower((string) secret('admin_email', 'admin@durbans-pallets.co.za')));
 // Enquiries, quotes and invoices go out from (and the admin inbox reads) this mailbox.
-define('SALES_EMAIL', strtolower((string) secret('sales_email', 'sales@durbanspallets.co.za')));
+define('SALES_EMAIL', strtolower((string) secret('sales_email', 'sales@durbans-pallets.co.za')));
 define('APP_SECRET', (string) secret('app_secret', 'change-me'));
 
 // ── Database ─────────────────────────────────────────────────────
