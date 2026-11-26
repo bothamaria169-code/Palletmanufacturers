@@ -5,7 +5,7 @@ Disallow: /dashboard.php
 Disallow: /account.php
 Disallow: /quotes.php
 Disallow: /quote-view.php
-
+Disallow: /invoices.php
+Disallow: /document.php
 
 Sitemap: https://durbans-pallets.co.za/sitemap.php
-Disallow: /document.php
