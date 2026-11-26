@@ -87,9 +87,9 @@ Where-badges: 🟧 **DIRECTADMIN** (hosting panel) · 🟩 **ADMIN** (the site's
 - Open https://durbans-pallets.co.za/config/secrets.php. It must say **Forbidden**.
 - Optional: 🟧 **Extra Features** → **Cronjobs** isn't needed. The site has no scheduled jobs.
 
-## Later: turn on "always https"
+## "Always https" (already on)
 
-Once the padlock works, edit `public_html/.htaccess` and remove the `#` in front of the four lines under *"Turn on once AutoSSL has issued the certificate"*. Visitors then always land on https.
+`.htaccess` sends every `http://` and `www.` visit to **https://durbans-pallets.co.za**. If the certificate ever lapses, renew it in 🟧 **SSL Certificates**.
 
 ## Updating the site later
 
