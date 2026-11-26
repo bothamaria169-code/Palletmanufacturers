@@ -15,7 +15,12 @@ $title = $cat ? $cat['name'] . ' for Sale' : ($q !== '' ? 'Search: ' . $q : 'All
 $desc  = $cat ? ($cat['description'] ?: $cat['name'] . ' at wholesale prices.') . ' Order online from ' . APP_NAME . ', Glen Anil, Durban.'
               : 'Shop wooden, plastic, aluminium, galvanised and custom pallets at wholesale prices. Delivery across South Africa.';
 $canon = APP_URL . '/shop.php' . ($cat ? '?cat=' . rawurlencode($cat['slug']) : '');
-siteOpen($title . ' | ' . APP_NAME, ['description' => $desc, 'canonical' => $canon, 'noindex' => $q !== ''], 'shop');
+$pageTitle = $title . ' | ' . APP_NAME;
+if ($cat) {
+    if (!empty($cat['seo_title'])) $pageTitle = $cat['seo_title'];
+    if (!empty($cat['seo_description'])) $desc = $cat['seo_description'];
+}
+siteOpen($pageTitle, ['description' => $desc, 'canonical' => $canon, 'noindex' => $q !== '', 'seo_page' => !$cat && $q === '' ? 'shop' : null], 'shop');
 $query = array_filter(['cat' => $cat['slug'] ?? null, 'q' => $q ?: null, 'sort' => $sort ?: null]);
 ?>
 <section class="page-head">

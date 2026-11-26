@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $vals = [$slug, $title, postText('excerpt', 600) ?: null, trim((string) ($_POST['body'] ?? '')), !empty($_POST['is_published']) ? 1 : 0, $date];
     if ($pid) $db->prepare('UPDATE posts SET slug=?, title=?, excerpt=?, body=?, is_published=?, published_at=? WHERE id=?')->execute([...$vals, $pid]);
     else { $db->prepare('INSERT INTO posts (slug, title, excerpt, body, is_published, published_at) VALUES (?,?,?,?,?,?)')->execute($vals); $pid = (int) $db->lastInsertId(); }
+    saveSeoFields('posts', $pid);
     audit('post_save', $title);
     flash('success', 'Article saved.');
     redirect('admin/posts.php?id=' . $pid);
@@ -43,6 +44,7 @@ if ($edit || $isNew): ?>
       <div class="field"><label for="excerpt">Summary <span class="hint">shown on the blog list and Google</span></label><textarea id="excerpt" name="excerpt" style="min-height:70px"><?= e($edit['excerpt'] ?? '') ?></textarea></div>
       <div class="field"><label for="body">Article <span class="hint">blank line = new paragraph · short line on its own = heading · "- " = bullet</span></label><textarea id="body" name="body" style="min-height:360px"><?= e($edit['body'] ?? '') ?></textarea></div>
       <label class="check"><input type="checkbox" name="is_published" value="1" <?= !$edit || $edit['is_published'] ? 'checked' : '' ?>> <span>Published</span></label>
+      <?= seoBox($edit ?: [], $edit ? '/post.php?s=' . $edit['slug'] : '/post.php', ($edit['title'] ?? 'Article title') . ' | ' . APP_NAME, $edit ? excerpt($edit['excerpt'] ?: $edit['body'], 155) : 'The summary above') ?>
       <div class="form-foot"><button class="btn btn-primary">Save article</button><?php if ($edit): ?><a class="btn btn-ghost" href="<?= APP_URL ?>/post.php?s=<?= e($edit['slug']) ?>" target="_blank">View</a><?php endif; ?></div>
     </form>
   </div>

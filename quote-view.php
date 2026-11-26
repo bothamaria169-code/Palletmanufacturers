@@ -127,7 +127,7 @@ $sub = quoteStatusTag($q['status']) . ' &nbsp;·&nbsp; ' . e(count($q['items']))
 if ($user && !$viaKey) {
     appOpen('quotes', $title, $sub, $actions);
     $body();
-    appClose();
+    appClose(!empty($_GET['new']) ? leadConversionScript($q) : '');
 } else {
     pageHead($title . ' – ' . APP_NAME, ['css' => ['style.css', 'admin.css', 'site.css'], 'noindex' => true]);
     ?>
@@ -141,6 +141,7 @@ if ($user && !$viaKey) {
 <div class="toast" id="toast"></div>
 <script>window.PM = { url: <?= json_encode(APP_URL) ?>, csrf: <?= json_encode(csrfToken()) ?> };</script>
 <script src="<?= APP_URL ?>/assets/js/app.js" defer></script>
+<?= !empty($_GET['new']) ? leadConversionScript($q) : '' ?>
 </body></html>
 <?php
 }

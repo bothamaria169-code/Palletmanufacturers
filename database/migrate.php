@@ -7,7 +7,7 @@ declare(strict_types=1);
  * the version reached. Works on MySQL 8 and MariaDB. No table or column is
  * named after a MySQL 8 reserved word.
  */
-const SCHEMA_VERSION = 3;
+const SCHEMA_VERSION = 4;
 
 function runMigrations(PDO $db): void
 {
@@ -22,6 +22,7 @@ function runMigrations(PDO $db): void
         if ($v < 1) { migrationV1($db); seedCatalogue($db); seedPosts($db); }
         if ($v < 2) migrationV2($db);
         if ($v < 3) migrationV3($db);
+        if ($v < 4) migrationV4($db);
         $db->prepare("REPLACE INTO app_settings (k, v) VALUES ('schema_version', ?)")->execute([(string) SCHEMA_VERSION]);
     } finally {
         $db->query("SELECT RELEASE_LOCK('pallets_migrate')");
@@ -277,6 +278,26 @@ function migrationV3(PDO $db): void
 {
     $s = $db->prepare("UPDATE app_settings SET v = ? WHERE k = 'notify_email' AND (v = '' OR v = ? OR v LIKE 'info@%')");
     $s->execute([SALES_EMAIL, ADMIN_EMAIL]);
+}
+
+/** SEO fields (like Yoast) and Google Shopping fields (like Google for WooCommerce). */
+function migrationV4(PDO $db): void
+{
+    foreach (['products', 'posts'] as $t) {
+        addColumn($db, $t, 'seo_title', 'VARCHAR(70) NULL');
+        addColumn($db, $t, 'seo_description', 'VARCHAR(170) NULL');
+        addColumn($db, $t, 'focus_keyword', 'VARCHAR(80) NULL');
+        addColumn($db, $t, 'noindex', 'TINYINT(1) NOT NULL DEFAULT 0');
+    }
+    addColumn($db, 'categories', 'seo_title', 'VARCHAR(70) NULL');
+    addColumn($db, 'categories', 'seo_description', 'VARCHAR(170) NULL');
+    addColumn($db, 'products', 'gmc_enabled', 'TINYINT(1) NOT NULL DEFAULT 1');
+    addColumn($db, 'products', 'gmc_condition', "VARCHAR(12) NOT NULL DEFAULT 'new'");
+    addColumn($db, 'products', 'gmc_category', 'VARCHAR(200) NULL');
+    // Recycled / repaired timber is sold as "used" on Google Shopping unless the name says new.
+    $db->exec("UPDATE products p JOIN categories c ON c.id = p.category_id SET p.gmc_condition = 'used'
+               WHERE p.gmc_condition = 'new' AND (c.slug IN ('2-way-entry-pallets','4-way-entry-pallets') OR p.name LIKE '%recycled%')
+                 AND p.name NOT LIKE '%new%' AND p.name NOT LIKE '%A Grade%' AND p.name NOT LIKE '%Standard%'");
 }
 
 /** Categories and the 37 products copied from the old WooCommerce site (database/seed/products.json). */

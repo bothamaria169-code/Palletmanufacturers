@@ -15,7 +15,7 @@ if (!$post) {
 $url = APP_URL . '/post.php?s=' . rawurlencode($post['slug']);
 $ld = ['@context' => 'https://schema.org', '@type' => 'Article', 'headline' => $post['title'], 'datePublished' => date('c', strtotime($post['published_at'])),
        'author' => ['@type' => 'Organization', 'name' => APP_NAME], 'publisher' => ['@type' => 'Organization', 'name' => APP_NAME], 'mainEntityOfPage' => $url];
-siteOpen($post['title'] . ' | ' . APP_NAME, ['description' => excerpt($post['excerpt'] ?: $post['body'], 155), 'canonical' => $url, 'og_type' => 'article', 'schema' => [$ld]], 'blog');
+siteOpen($post['seo_title'] ?: $post['title'] . ' | ' . APP_NAME, ['description' => $post['seo_description'] ?: excerpt($post['excerpt'] ?: $post['body'], 155), 'noindex' => (bool) $post['noindex'], 'canonical' => $url, 'og_type' => 'article', 'schema' => [$ld]], 'blog');
 ?>
 <article class="wrap article">
   <nav class="crumbs"><a href="<?= APP_URL ?>/">Home</a> / <a href="<?= APP_URL ?>/blog.php">Pallet guide</a></nav>

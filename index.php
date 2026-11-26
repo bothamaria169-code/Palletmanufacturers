@@ -20,6 +20,7 @@ $faqs = [
 $faqSchema = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faqs)];
 
 siteOpen('Wooden, Plastic & Aluminium Pallets for Sale in Durban | ' . APP_NAME, [
+    'seo_page' => 'home',
     'description' => 'Pallet manufacturer and supplier in Durban, KZN. Wooden, plastic, aluminium, galvanised and custom pallets at wholesale prices. Request a quote online.',
     'canonical'   => APP_URL . '/',
     'preload'     => APP_URL . '/assets/img/hero-banner.webp',

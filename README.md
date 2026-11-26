@@ -19,6 +19,8 @@ All 37 products, categories, photos, About text, return policy and the 4 blog ar
 | Admin panel | `admin/` — Dashboard, Quotes, Invoices, Inbox (sales@), Enquiries, Customers, Products, Categories, Blog, Email templates, Sent log, Settings, Audit log |
 | Quote / invoice PDFs + print view | `document.php` (signed links) · layout in `includes/documents.php` |
 | Invoices | `includes/invoices.php`, `admin/invoices.php`, `admin/invoice.php`, customer `invoices.php` |
+| Google (Analytics, Tag Manager, Search Console, Merchant feed, Ads conversions, Looker report) | `admin/google.php`, `includes/google.php`, feed at `/feed/google.xml` (`feed.php`) |
+| SEO (titles, descriptions, focus keyword, noindex — like Yoast) | `admin/seo.php` + the Google search box on products/articles |
 | Email templates | `includes/templates.php` (defaults) · edited in **Admin → Email templates** |
 | Inbox (read + reply to sales@) | `admin/inbox.php` · IMAP client `includes/mailreader.php` (no PHP imap extension needed) |
 | Database tables | `database/migrate.php` (creates everything on the first page load) |
@@ -64,7 +66,7 @@ If the web server can't reach `mail.durbans-pallets.co.za` it retries through `l
 
 Full click-by-click steps: **[docs/SETUP-GUIDE.md](docs/SETUP-GUIDE.md)**.
 
-**For the client:** [docs/Durbans-Pallets-Guide.pdf](docs/Durbans-Pallets-Guide.pdf) — customer and admin journeys with screenshots. Rebuild it with `php docs/build-guide.php` (add `--logins` to also make the private login sheet from `_private/logins.json`).
+**For the client:** [docs/Durbans-Pallets-Guide.pdf](docs/Durbans-Pallets-Guide.pdf) and the Google guide [docs/Durbans-Pallets-Google-Setup.pdf](docs/Durbans-Pallets-Google-Setup.pdf) (`php docs/build-google-guide.php`) — customer and admin journeys with screenshots. Rebuild it with `php docs/build-guide.php` (add `--logins` to also make the private login sheet from `_private/logins.json`).
 
 Every change after that: push to GitHub → 🟧 cPanel → **Git™ Version Control** → **Manage** → **Pull or Deploy** → **Update from Remote** → **Deploy HEAD Commit**.
 

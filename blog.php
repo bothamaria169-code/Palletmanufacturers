@@ -4,6 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/boot.php';
 $posts = getDB()->query('SELECT * FROM posts WHERE is_published = 1 ORDER BY published_at DESC')->fetchAll();
 siteOpen('Pallet Guide – Tips on Pallet Sizes, Repairs & Recycling | ' . APP_NAME, [
+    'seo_page' => 'blog',
     'description' => 'Practical guides on choosing pallets, repair economics, recycling and eco-friendly timber packaging from South African pallet specialists.',
     'canonical' => APP_URL . '/blog.php',
 ], 'blog');

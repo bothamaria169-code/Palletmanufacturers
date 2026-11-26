@@ -49,11 +49,8 @@ function pageHead(string $title, array $opt = []): void
   <?php foreach ($opt['schema'] ?? [] as $ld): ?>
   <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
   <?php endforeach; ?>
-  <?php if ($ga && !IS_LOCAL): ?>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=<?= e($ga) ?>"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',<?= json_encode($ga) ?>);</script>
-  <?php endif; ?>
-  <?php if ($pixel && !IS_LOCAL): ?>
+  <?php if (empty($opt['no_tracking'])) echo googleHeadTags(); ?>
+  <?php if ($pixel && !IS_LOCAL && empty($opt['no_tracking'])): ?>
   <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',<?= json_encode($pixel) ?>);fbq('track','PageView');</script>
   <?php endif; ?>
 </head>
@@ -96,6 +93,7 @@ function businessSchema(): array
 // ── Public site ────────────────────────────────────────────────────
 function siteOpen(string $title, array $opt = [], string $active = ''): void
 {
+    if (!empty($opt['seo_page'])) [$title, $opt['description']] = seoFor($opt['seo_page'], $title, $opt['description'] ?? APP_TAGLINE);
     $opt['schema'] = array_merge([businessSchema()], $opt['schema'] ?? []);
     pageHead($title, $opt);
     $user  = isLoggedIn() ? getCurrentUser() : null;
@@ -103,6 +101,7 @@ function siteOpen(string $title, array $opt = [], string $active = ''): void
     $tops  = topCategories();
     ?>
 <body class="site">
+<?= googleBodyTag() ?>
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar">
   <div class="wrap">

@@ -25,6 +25,7 @@ DirectoryIndex index.php
   RewriteRule ^(cart|checkout)/?$ quote.php [R=301,L]
   RewriteRule ^my-account/?$ dashboard.php [R=301,L]
   RewriteRule ^sitemap\.xml$ sitemap.php [L]
+  RewriteRule ^feed/google\.xml$ feed.php [L]
 
   # Code and data are never served directly
   RewriteRule ^(config|includes|classes|database|vendor|docs|_scrape|\.git|\.claude)(/|$) - [F,L]

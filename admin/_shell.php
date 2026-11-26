@@ -30,6 +30,10 @@ function adminOpen(string $active, string $title, string $sub = '', string $acti
             ['enquiries', 'enquiries.php', 'fa-comments',      'Enquiries', $unread],
             ['users',     'users.php',     'fa-users',         'Customers', $newUsers],
         ],
+        'Marketing' => [
+            ['google',    'google.php',    'fa-brands fa-google', 'Google', 0],
+            ['seo',       'seo.php',       'fa-magnifying-glass-chart', 'SEO', 0],
+        ],
         'Catalogue' => [
             ['products',  'products.php',  'fa-pallet',        'Products', 0],
             ['categories','categories.php','fa-folder-tree',   'Categories', 0],
@@ -43,7 +47,7 @@ function adminOpen(string $active, string $title, string $sub = '', string $acti
         ],
     ];
     $name = $ADMIN['full_name'] ?: $ADMIN['email'];
-    pageHead($title . ' – Admin – ' . APP_NAME, ['css' => ['style.css', 'admin.css', 'site.css'], 'noindex' => true]);
+    pageHead($title . ' – Admin – ' . APP_NAME, ['css' => ['style.css', 'admin.css', 'site.css'], 'noindex' => true, 'no_tracking' => true]);
     ?>
 <body class="adm">
 <div class="adm-scrim" id="admScrim"></div>
@@ -53,7 +57,7 @@ function adminOpen(string $active, string $title, string $sub = '', string $acti
     <div class="adm-side__label"><?= e($group) ?></div>
     <?php foreach ($links as [$slug, $href, $icon, $label, $count]): ?>
       <a href="<?= APP_URL ?>/admin/<?= $href ?>" class="<?= $active === $slug ? 'is-active' : '' ?>">
-        <i class="fa-solid <?= $icon ?>"></i><span><?= e($label) ?></span>
+        <i class="<?= str_starts_with($icon, 'fa-brands') ? $icon : 'fa-solid ' . $icon ?>"></i><span><?= e($label) ?></span>
         <?php if ($count): ?><b class="n"><?= (int) $count ?></b><?php endif; ?>
       </a>
     <?php endforeach; ?>

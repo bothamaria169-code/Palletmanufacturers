@@ -80,6 +80,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $id = (int) $db->lastInsertId();
         audit('product_create', $name);
     }
+    saveSeoFields('products', $id);
+    $cond = $_POST['gmc_condition'] ?? 'new';
+    $db->prepare('UPDATE products SET gmc_enabled = ?, gmc_condition = ?, gmc_category = ? WHERE id = ?')
+       ->execute([!empty($_POST['gmc_enabled']) ? 1 : 0, isset(GMC_CONDITIONS[$cond]) ? $cond : 'new', postText('gmc_category', 200) ?: null, $id]);
     $db->prepare('DELETE FROM product_categories WHERE product_id = ?')->execute([$id]);
     $pc = $db->prepare('INSERT IGNORE INTO product_categories (product_id, category_id) VALUES (?, ?)');
     foreach (array_unique(array_filter(array_map('intval', array_merge((array) ($_POST['extra_cats'] ?? []), [(int) ($_POST['category_id'] ?? 0)])))) as $cid) $pc->execute([$id, $cid]);
@@ -171,6 +175,18 @@ adminOpen('products', $p ? 'Edit product' : 'Add product', $p ? e($p['name']) : 
         </div>
       </div>
     </div>
+    <?php $feedWhy = $p ? feedProblem($p) : null; ?>
+    <div class="card">
+      <div class="card__head"><h2><i class="fa-brands fa-google" style="color:#34a853"></i> Google Shopping</h2><?= $p ? ($feedWhy ? '<span class="tag tag-off" title="' . e($feedWhy) . '">Not in feed</span>' : '<span class="tag tag-on">In feed</span>') : '' ?></div>
+      <div class="card__body">
+        <label class="check"><input type="checkbox" name="gmc_enabled" value="1" <?= !$p || $p['gmc_enabled'] ? 'checked' : '' ?>> <span>Show on Google Shopping (Merchant Center)</span></label>
+        <?php if ($feedWhy && $p['gmc_enabled']): ?><p class="hint" style="color:var(--coral);margin:-.6rem 0 .8rem"><?= e($feedWhy) ?></p><?php endif; ?>
+        <div class="field"><label for="gmc_condition">Condition</label><select id="gmc_condition" name="gmc_condition"><?php foreach (GMC_CONDITIONS as $k => $l): ?><option value="<?= $k ?>" <?= ($p['gmc_condition'] ?? 'new') === $k ? 'selected' : '' ?>><?= e($l) ?></option><?php endforeach; ?></select></div>
+        <div class="field"><label for="gmc_category">Google category <span class="hint">blank = <?= e(GMC_DEFAULT_CATEGORY) ?></span></label><input id="gmc_category" name="gmc_category" value="<?= e($p['gmc_category'] ?? '') ?>" placeholder="<?= e(GMC_DEFAULT_CATEGORY) ?>"></div>
+        <p class="hint">Prices and photos come from this product automatically. <a href="google.php#feed">See the whole feed</a></p>
+      </div>
+    </div>
+    <?= seoBox($p ? $p + ['body' => trim(($p['short_description'] ?? '') . "\n" . ($p['description'] ?? ''))] : [], $p ? '/product.php?s=' . $p['slug'] : '/product.php', $p ? $p['name'] . ' | ' . APP_NAME : 'Product name | ' . APP_NAME, $p ? excerpt($p['short_description'] ?: $p['description'], 155) : 'The first lines of the description') ?>
     <?php if ($p): ?>
       <div style="text-align:right"><button class="btn-xs danger" form="delForm"><i class="fa-solid fa-trash-can"></i>Delete product</button></div>
     <?php endif; ?>

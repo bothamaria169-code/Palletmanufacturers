@@ -31,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 siteOpen('Contact Us – Pallet Supplier Durban, KZN | ' . APP_NAME, [
+    'seo_page' => 'contact',
     'description' => 'Call ' . biz('biz_phone') . ', WhatsApp or email ' . biz('biz_email') . '. Visit us at 68 Columbine Place, Glen Anil, Durban.',
     'canonical' => APP_URL . '/contact.php',
 ], 'contact');

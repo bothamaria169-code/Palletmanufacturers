@@ -24,6 +24,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $db->prepare('INSERT INTO categories (parent_id, name, slug, description, icon, sort_order) VALUES (?,?,?,?,?,?)')->execute($vals);
             }
+            $savedId = $cid ?: (int) $db->lastInsertId();
+            $db->prepare('UPDATE categories SET seo_title = ?, seo_description = ? WHERE id = ?')->execute([postText('seo_title', 70) ?: null, postText('seo_description', 170) ?: null, $savedId]);
             audit('category_save', $name);
             flash('success', 'Category saved.');
         } catch (PDOException $e) {
@@ -61,6 +63,8 @@ adminOpen('categories', 'Categories', 'The shop menu, filters and category pages
         <div class="field"><label for="sort_order">Sort order</label><input id="sort_order" type="number" name="sort_order" value="<?= (int) ($edit['sort_order'] ?? 0) ?>"></div>
       </div>
       <div class="field"><label for="description">Description <span class="hint">top of the category page + Google</span></label><textarea id="description" name="description"><?= e($edit['description'] ?? '') ?></textarea></div>
+      <div class="field"><label for="seo_title">Google search title <span class="hint">optional · 30–60 characters</span></label><input id="seo_title" name="seo_title" maxlength="70" value="<?= e($edit['seo_title'] ?? '') ?>" placeholder="<?= e(($edit['name'] ?? 'Category') . ' for Sale | ' . APP_NAME) ?>"></div>
+      <div class="field"><label for="seo_description">Google description <span class="hint">optional · 120–160 characters</span></label><textarea id="seo_description" name="seo_description" maxlength="170" style="min-height:70px"><?= e($edit['seo_description'] ?? '') ?></textarea></div>
       <div class="form-foot"><button class="btn btn-primary">Save category</button></div>
     </form>
   </div>

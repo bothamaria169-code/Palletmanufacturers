@@ -4,7 +4,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/_shell.php';
 require_once BASE_DIR . '/includes/ai.php';
 
-$tabs = ['business' => 'Business', 'quotes' => 'Quotes', 'email' => 'Email', 'invoices' => 'Invoices', 'ai' => 'AI (Groq)', 'tracking' => 'Google & Meta'];
+$tabs = ['business' => 'Business', 'quotes' => 'Quotes', 'email' => 'Email', 'invoices' => 'Invoices', 'ai' => 'AI (Groq)', 'tracking' => 'Meta'];
 $tab = isset($tabs[$_GET['tab'] ?? '']) ? $_GET['tab'] : 'business';
 
 $fields = [
@@ -13,7 +13,7 @@ $fields = [
     'email'    => ['smtp_host', 'smtp_port', 'sales_smtp_user', 'imap_host', 'imap_port', 'mail_from_name'],
     'invoices' => ['company_reg', 'company_vat', 'bank_name', 'bank_account_name', 'bank_account_no', 'bank_branch', 'bank_account_type', 'invoice_terms_days', 'invoice_footer'],
     'ai'       => ['ai_enabled', 'ai_autoreply', 'ai_monthly_limit', 'groq_model'],
-    'tracking' => ['ga4_id', 'gsc_verification', 'meta_pixel_id'],
+    'tracking' => ['meta_pixel_id'],
 ];
 $secrets = ['email' => ['sales_smtp_pass'], 'ai' => ['groq_api_key']];
 $checkboxes = ['prices_include_vat', 'ai_enabled', 'ai_autoreply'];
@@ -126,9 +126,8 @@ adminOpen('settings', 'Settings', 'Every key and detail the site uses. Changes a
   <label class="check"><input type="checkbox" name="ai_autoreply" value="1" <?= $val('ai_autoreply', '1') === '1' ? 'checked' : '' ?>> <span>Personal AI reply to contact-form enquiries <span class="hint">(falls back to a standard thank-you)</span></span></label>
 <?php else: ?>
   <div class="form-grid">
-    <?= $input('ga4_id', 'Google Analytics 4 ID', 'G-XXXXXXXXXX') ?>
     <?= $input('meta_pixel_id', 'Meta Pixel ID', 'numbers only') ?>
-    <div class="field full"><label for="gsc_verification">Google Search Console code <span class="hint">only the content="…" value of the HTML tag</span></label><input id="gsc_verification" name="gsc_verification" value="<?= e($val('gsc_verification')) ?>"></div>
+    <div class="field full"><p class="hint">Google Analytics, Tag Manager, Search Console, Shopping and Ads are now on their own page: <a href="google.php">Admin → Google</a>.</p></div>
   </div>
   <p class="hint">Sitemap for Search Console: <code><?= e(APP_URL) ?>/sitemap.php</code> <button type="button" class="btn-xs" data-copy="<?= e(APP_URL) ?>/sitemap.php" aria-label="Copy"><i class="fa-regular fa-copy"></i></button></p>
 <?php endif; ?>

@@ -10,6 +10,24 @@
   }
   window.pmToast = toast;
 
+  // Marketing events: Tag Manager (dataLayer), GA4/Ads (gtag) and Meta Pixel all get them.
+  function track(event, params) {
+    params = params || {};
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: event }, params));
+      if (window.gtag) gtag('event', event, params);
+    } catch (e) {}
+  }
+  window.pmTrack = track;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('wa.me/') !== -1) { track('whatsapp_click', { link_url: location.pathname }); if (window.fbq) fbq('track', 'Contact'); }
+    else if (h.indexOf('tel:') === 0) { track('phone_click', { link_url: location.pathname }); if (window.fbq) fbq('track', 'Contact'); }
+    else if (h.indexOf('mailto:') === 0) { track('email_click', { link_url: location.pathname }); }
+  });
+
   function post(path, data) {
     var body = new FormData();
     Object.keys(data).forEach(function (k) { body.append(k, data[k]); });
@@ -60,6 +78,7 @@
       b.innerHTML = '<i class="fa-solid fa-check"></i>Added';
       setTimeout(function () { b.innerHTML = '<i class="fa-solid fa-file-circle-plus"></i>Add to quote'; }, 1800);
       toast(r.message);
+      track('add_to_cart', { items: [{ item_id: 'DP-' + b.dataset.add, quantity: qty }] });
       if (window.fbq) fbq('track', 'AddToCart');
     }).catch(function () { b.disabled = false; toast('Network problem — please try again'); });
   });
@@ -113,6 +132,24 @@
   // Copy buttons (admin)
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () { navigator.clipboard.writeText(b.dataset.copy); b.innerHTML = '<i class="fa-solid fa-check"></i>'; });
+  });
+
+  // SEO boxes: live Google preview + character counters
+  $$('.seo-card').forEach(function (card) {
+    var t = card.querySelector('input[name=seo_title], input[data-serp=title]');
+    var d = card.querySelector('textarea[name=seo_description], textarea[data-serp=desc]');
+    var pt = card.querySelector('[data-serp-title]'), pd = card.querySelector('[data-serp-desc]');
+    function upd() {
+      if (t && pt) pt.textContent = t.value.trim() || pt.dataset.default;
+      if (d && pd) pd.textContent = d.value.trim() || pd.dataset.default;
+      [[t, 60], [d, 160]].forEach(function (x) {
+        if (!x[0]) return;
+        var c = card.querySelector('[data-count="' + (x[0].id) + '"]'); if (!c) return;
+        c.textContent = x[0].value.length + '/' + x[1]; c.classList.toggle('over', x[0].value.length > x[1]);
+      });
+    }
+    if (t) t.addEventListener('input', upd);
+    if (d) d.addEventListener('input', upd);
   });
 
   // Scroll message threads to the newest message

@@ -48,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $est = array_sum(array_map(fn($l) => $l['line'] ?? 0, $lines));
-siteOpen('My quote request | ' . APP_NAME, ['noindex' => true, 'description' => 'Request a quote for pallets from ' . APP_NAME . '.'], 'quote');
+siteOpen('My quote request | ' . APP_NAME, ['seo_page' => 'quote', 'noindex' => true, 'description' => 'Request a quote for pallets from ' . APP_NAME . '.'], 'quote');
 ?>
 <section class="page-head">
   <div class="wrap">

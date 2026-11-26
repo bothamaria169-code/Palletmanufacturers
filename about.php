@@ -5,6 +5,7 @@ require_once __DIR__ . '/includes/boot.php';
 $productCount = (int) getDB()->query('SELECT COUNT(*) FROM products WHERE is_active = 1')->fetchColumn();
 
 siteOpen('About Us – Pallet Stockists & Recyclers in Durban | ' . APP_NAME, [
+    'seo_page' => 'about',
     'description' => 'We buy, sort, repair and resell pallets, and rebuild timber into standard and custom sizes. Affordable, high-quality pallets with a smaller carbon footprint.',
     'canonical' => APP_URL . '/about.php',
 ], 'about');

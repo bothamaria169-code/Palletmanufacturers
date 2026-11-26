@@ -35,8 +35,9 @@ $crumbs = ['@context' => 'https://schema.org', '@type' => 'BreadcrumbList', 'ite
     ['@type' => 'ListItem', 'position' => $cat ? 3 : 2, 'name' => $p['name'], 'item' => $url],
 ]))];
 
-siteOpen($p['name'] . ($hasPrice ? ' – ' . rand_($p['price']) : '') . ' | ' . APP_NAME, [
-    'description' => excerpt($p['short_description'] ?: $p['description'], 155) ?: $p['name'] . ' for sale at ' . APP_NAME,
+siteOpen($p['seo_title'] ?: $p['name'] . ($hasPrice ? ' – ' . rand_($p['price']) : '') . ' | ' . APP_NAME, [
+    'description' => $p['seo_description'] ?: (excerpt($p['short_description'] ?: $p['description'], 155) ?: $p['name'] . ' for sale at ' . APP_NAME),
+    'noindex' => (bool) $p['noindex'],
     'canonical' => $url, 'image' => $p['images'] ? imgUrl($p['images'][0]) : null, 'og_type' => 'product',
     'schema' => [$schema, $crumbs], 'preload' => imgUrl($imgs[0]),
 ], 'shop');
